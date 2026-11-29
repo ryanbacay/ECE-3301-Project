@@ -44,8 +44,8 @@
 /* END TELEMETRY */
 
 #define CALIBRATION_HOLD_MS 5000U
+#define BUTTON_DEBOUNCE_MS 25U
 #define CALIBRATION_TIMEOUT_MS 60000U
-#define CALIBRATION_FLASH_ADDRESS 0x0801F800U
 #define CALIBRATION_FLASH_MAGIC 0x43414C31U
 
 #define SCREEN_WIDTH  240
@@ -74,11 +74,15 @@ TIM_HandleTypeDef htim2;
 TIM_HandleTypeDef htim3;
 
 /* USER CODE BEGIN PV */
+extern const uint8_t __calibration_flash_start[FLASH_PAGE_SIZE];
+#define CALIBRATION_FLASH_ADDRESS ((uint32_t)(uintptr_t)__calibration_flash_start)
+
 volatile uint8_t Display_State = LEVEL_MODE;
 volatile uint8_t User_Button_Down = 0;
 volatile uint8_t Calibration_Request = 0;
 volatile uint8_t Calibration_Hold_Handled = 0;
 volatile uint32_t User_Button_Tick = 0;
+volatile uint32_t User_Button_Edge_Tick = 0;
 
 volatile uint32_t DisplayRefresh_tick = 0;
 
@@ -124,6 +128,7 @@ static void calculate_compass(); 	 //Brady
 static void generate_levelframe(); 	 //Ethan
 static void generate_headingframe(); //Ethan
 static void update_display();  		 //Alexander
+static void update_button(void);
 static uint32_t calibration_checksum(const uint8_t *profile);
 static uint8_t load_calibration_profile(uint8_t *profile);
 static HAL_StatusTypeDef save_calibration_profile(const uint8_t *profile);
@@ -135,17 +140,28 @@ static HAL_StatusTypeDef calibrate_and_save(void);
 /* USER CODE BEGIN 0 */
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
 	if (GPIO_Pin == User_Button_Pin) {
-		if (HAL_GPIO_ReadPin(User_Button_GPIO_Port, User_Button_Pin) == GPIO_PIN_SET) {
-			Display_State = !Display_State;
-			User_Button_Down = 1;
-			User_Button_Tick = HAL_GetTick();
-		} else {
-			User_Button_Down = 0;
-			Calibration_Hold_Handled = 0;
-		}
+		User_Button_Edge_Tick = HAL_GetTick();
 	} else if (GPIO_Pin == Data_Ready_Pin) {
 		Data_Ready = 1;
 	}
+}
+
+static void update_button(void) {
+	/* Take a consistent snapshot of the edge timestamp and pin state. */
+	uint32_t primask = __get_PRIMASK();
+	__disable_irq();
+	uint32_t now = HAL_GetTick();
+	uint8_t down = HAL_GPIO_ReadPin(User_Button_GPIO_Port, User_Button_Pin) == GPIO_PIN_SET;
+	if ((now - User_Button_Edge_Tick) >= BUTTON_DEBOUNCE_MS && down != User_Button_Down) {
+		User_Button_Down = down;
+		if (down) {
+			Display_State = !Display_State;
+			User_Button_Tick = now;
+		} else {
+			Calibration_Hold_Handled = 0;
+		}
+	}
+	if (!primask) __enable_irq();
 }
 
 
@@ -296,7 +312,7 @@ static HAL_StatusTypeDef save_calibration_profile(const uint8_t *profile)
     if (HAL_FLASH_Unlock() != HAL_OK) return HAL_ERROR;
     erase.TypeErase = FLASH_TYPEERASE_PAGES;
     erase.Banks = FLASH_BANK_1;
-    erase.Page = FLASH_PAGE_NB - 1U;
+    erase.Page = (CALIBRATION_FLASH_ADDRESS - FLASH_BASE) / FLASH_PAGE_SIZE;
     erase.NbPages = 1U;
     if (HAL_FLASHEx_Erase(&erase, &error) != HAL_OK) {
         HAL_FLASH_Lock();
@@ -377,7 +393,7 @@ int main(void)
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
 	
-  /* Initialize the TFT after GPIO and SPI2, then show an initial level frame. */
+  /* Initialize the TFT after GPIO and SPI1, then show an initial level frame. */
   if (Display_Init() != HAL_OK)
   {
     Error_Handler();
@@ -453,6 +469,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+		update_button();
 		if (User_Button_Down && !Calibration_Hold_Handled &&
 		    (HAL_GetTick() - User_Button_Tick) >= CALIBRATION_HOLD_MS) {
 			Calibration_Hold_Handled = 1;

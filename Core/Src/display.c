@@ -229,9 +229,7 @@ static HAL_StatusTypeDef command(uint8_t cmd, const uint8_t *data, uint16_t coun
 HAL_StatusTypeDef Display_Init(void)
 {
     initialized = 0;
-    /* Both outputs already exist in MX_GPIO_Init(). Select only the TFT CS.
-     * PB0 remains deselected when the default PA4 TFT CS mapping is used.
-     */
+    /* Deselect the TFT before starting SPI transfers. */
     HAL_GPIO_WritePin(Display_CS_GPIO_Port,Display_CS_Pin,GPIO_PIN_SET);
 
 
@@ -243,16 +241,6 @@ HAL_StatusTypeDef Display_Init(void)
     hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_8;
     HAL_StatusTypeDef result = HAL_SPI_Init(&hspi1);
     if (result != HAL_OK) return result;
-
-    GPIO_InitTypeDef pins = {0};
-    pins.Mode = GPIO_MODE_AF_PP;
-    pins.Pull = GPIO_NOPULL;
-    pins.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
-    pins.Alternate = GPIO_AF5_SPI2;
-    pins.Pin = GPIO_PIN_1;   /* PF1 = SPI2 SCK */
-    HAL_GPIO_Init(GPIOF,&pins);
-    pins.Pin = GPIO_PIN_11;  /* PA11 = SPI2 MOSI */
-    HAL_GPIO_Init(GPIOA,&pins);
 
     HAL_GPIO_WritePin(OLED_RST_GPIO_Port,OLED_RST_Pin,GPIO_PIN_RESET);
     HAL_Delay(20);

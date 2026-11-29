@@ -45,8 +45,11 @@ _Min_Stack_Size = 0x400; /* required amount of stack */
 MEMORY
 {
   RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 32K
-  FLASH    (rx)    : ORIGIN = 0x8000000,   LENGTH = 128K
+  /* Reserve the final 2 KiB page for the saved sensor calibration. */
+  FLASH    (rx)    : ORIGIN = 0x08000000, LENGTH = 126K
 }
+
+__calibration_flash_start = ORIGIN(FLASH) + LENGTH(FLASH);
 
 /* Sections */
 SECTIONS

@@ -7,17 +7,15 @@
 #define DISPLAY_HEIGHT      240U
 #define DISPLAY_BUFFER_SIZE (DISPLAY_WIDTH * DISPLAY_HEIGHT / 2U)
 
-/* Adafruit 4313, ST7789 TFT. These defaults use the repo's PA4 CS output.
- * If the TFT CS wire goes to PB0 instead, change ONLY these two definitions
- * to Display_CSB0_GPIO_Port and Display_CSB0_Pin before building.
- * Reset = PA0; D/C = PA1; SCK = PF1; MOSI = PA11.
- * The unused CS output is kept high. No microSD support is needed.
+/* Adafruit 4313, ST7789 TFT.
+ * CS = PB0; reset = PA0; D/C = PA1; SPI1 SCK = PA5; MOSI = PA7.
+ * No microSD support is needed.
  */
 #define DISPLAY_TFT_CS_PORT Display_CS_GPIO_Port
 #define DISPLAY_TFT_CS_PIN  Display_CS_Pin
 
-/* Call once AFTER MX_GPIO_Init() and MX_SPI2_Init(), from main(), not an ISR.
- * Configures SPI2 for byte transfers at about 10.625 MHz on this 170 MHz MCU.
+/* Call once AFTER MX_GPIO_Init() and MX_SPI1_Init(), from main(), not an ISR.
+ * Configures SPI1 for byte transfers at about 21.25 MHz on this 170 MHz MCU.
  * Returns the HAL error if initialization or any SPI transfer fails.
  */
 HAL_StatusTypeDef Display_Init(void);
@@ -63,7 +61,7 @@ HAL_StatusTypeDef Display_Update(const uint8_t *buffer);
  * tilted right; negate roll in the wrapper if the physical mounting reverses it.
  * Adding these two files alone cannot replace the static empty main.c hooks.
  * Sensor INT/PB6 must work for the existing main loop to request new frames.
- * Initialize SPI2 only before Display_Init(), not again afterward.
+ * Initialize SPI1 only before Display_Init(), not again afterward.
  */
 
 #endif
