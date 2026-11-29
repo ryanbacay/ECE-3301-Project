@@ -45,11 +45,18 @@
 
 #define CALIBRATION_HOLD_MS 5000U
 #define BUTTON_DEBOUNCE_MS 25U
-#define CALIBRATION_TIMEOUT_MS 60000U
-#define CALIBRATION_FLASH_MAGIC 0x43414C31U
+/* Profiles saved with the previous axis signs must not be restored. */
+#define CALIBRATION_FLASH_MAGIC 0x43414C32U
 
 #define SCREEN_WIDTH  240
 #define SCREEN_HEIGHT 240
+
+/* Assumes remapped sensor +Y points toward the top of the unflipped display.
+ * Change this expression to +/- gravity_x_mps2 or +/- gravity_y_mps2 to
+ * match the sensor's physical mounting. Positive means the display top is up.
+ */
+#define DISPLAY_UP_GRAVITY(data) ((data).gravity_y_mps2)
+#define DISPLAY_FLIP_THRESHOLD_MPS2 4.0f
 
 /* USER CODE END PD */
 
@@ -107,6 +114,7 @@ const char *compassString;
 uint8_t frame_buffer[SCREEN_WIDTH * SCREEN_HEIGHT / 2];
 
 BNO055_Data orientation;
+static uint8_t level_display_flipped;
 
 /* USER CODE END PV */
 
@@ -128,6 +136,7 @@ static void calculate_compass(); 	 //Brady
 static void generate_levelframe(); 	 //Ethan
 static void generate_headingframe(); //Ethan
 static void update_display();  		 //Alexander
+static HAL_StatusTypeDef read_orientation(void);
 static void update_button(void);
 static uint32_t calibration_checksum(const uint8_t *profile);
 static uint8_t load_calibration_profile(uint8_t *profile);
@@ -180,8 +189,18 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
 	}
 }
 
+static HAL_StatusTypeDef read_orientation(void) {
+	HAL_StatusTypeDef result = BNO055_Read(&hi2c3, &orientation);
+	if (result == HAL_OK) {
+		float up = DISPLAY_UP_GRAVITY(orientation);
+		if (up > DISPLAY_FLIP_THRESHOLD_MPS2) level_display_flipped = 0;
+		else if (up < -DISPLAY_FLIP_THRESHOLD_MPS2) level_display_flipped = 1;
+	}
+	return result;
+}
+
 static void read_level() {
-	if (BNO055_Read(&hi2c3, &orientation) == HAL_OK)
+	if (read_orientation() == HAL_OK)
 	    {
 		        // Store roll angle
 		        levelVector[0] =
@@ -199,7 +218,7 @@ static void read_level() {
 }
 
 static void read_heading() {
-	if (BNO055_Read(&hi2c3, &orientation) == HAL_OK)
+	if (read_orientation() == HAL_OK)
 	    {
 	        headingVector[0] =
 	            (uint16_t)(orientation.heading_deg);
@@ -263,10 +282,12 @@ static void calculate_compass() {
 
 static void generate_levelframe() {
 	/* Use signed roll directly; levelVector currently stores unsigned values. */
+	Display_SetFlipped(level_display_flipped);
 	Display_DrawLevel(frame_buffer, -orientation.roll_deg);
 }
 
 static void generate_headingframe() {
+    Display_SetFlipped(0);
     Display_DrawCompass(frame_buffer, orientation.heading_deg);
 }
 
@@ -335,11 +356,10 @@ static HAL_StatusTypeDef calibrate_and_save(void)
 {
     uint8_t status = 0;
     uint8_t profile[22];
-    uint32_t start = HAL_GetTick();
-    uint32_t report = start;
+    uint32_t report = HAL_GetTick();
 
     printf("Calibration started: hold sensor still, then move through six faces and a figure-eight.\r\n");
-    while (status != 0xFFU && (HAL_GetTick() - start) < CALIBRATION_TIMEOUT_MS) {
+    while (status != 0xFFU) {
         if (BNO055_GetCalibrationStatus(&hi2c3, &status) != HAL_OK)
             return HAL_ERROR;
         if ((HAL_GetTick() - report) >= 1000U) {
@@ -348,7 +368,6 @@ static HAL_StatusTypeDef calibrate_and_save(void)
         }
         HAL_Delay(100);
     }
-    if (status != 0xFFU) return HAL_TIMEOUT;
     if (BNO055_ReadCalibrationProfile(&hi2c3, profile) != HAL_OK)
         return HAL_ERROR;
     return save_calibration_profile(profile);
@@ -483,23 +502,24 @@ int main(void)
 			       calibration_result == HAL_OK ? "saved" : "failed");
 		}
 
-		if (Data_Ready) {
+		/* Poll at the refresh interval as a fallback when INT is disconnected. */
+		if (Data_Ready || DisplayRefresh_tick >= REFRESH_RATE) {
 			Data_Ready=0;
 			if (Display_State == LEVEL_MODE) {
 				read_level();
 				calculate_level();
 				if (DisplayRefresh_tick >= REFRESH_RATE) {
+					DisplayRefresh_tick = 0;
 					generate_levelframe();
 					update_display();
-					DisplayRefresh_tick = 0;
 				}
 			} else if (Display_State == COMPASS_MODE) {
 				read_heading();
 				calculate_compass();
 				if (DisplayRefresh_tick >= REFRESH_RATE) {
+					DisplayRefresh_tick = 0;
 					generate_headingframe();
 					update_display();
-					DisplayRefresh_tick = 0;
 				}
 			} else {
 				Display_State = LEVEL_MODE;
@@ -513,22 +533,11 @@ int main(void)
 		if ((HAL_GetTick() - telemetry_last_tick) >= TELEMETRY_PERIOD_MS) {
 			telemetry_last_tick = HAL_GetTick();
 			/* Poll directly so telemetry also works without the INT connection. */
-			if (BNO055_Read(&hi2c3, &orientation) != HAL_OK) {
+			if (read_orientation() != HAL_OK) {
 				printf("ANGLE read failed, I2C error=0x%08lX\r\n",
 				       (unsigned long)HAL_I2C_GetError(&hi2c3));
 				continue;
 			}
-            /* BEGIN DISPLAY: refresh from the successful sensor read above.
-             * This also supplies values when the sensor INT pin is inactive.
-             * All SPI writes run in main().
-             */
-            if (Display_State == COMPASS_MODE) {
-                generate_headingframe();
-            } else {
-                generate_levelframe();
-            }
-            update_display();
-            /* END DISPLAY */
 			int32_t heading_cdeg = (int32_t)lroundf(orientation.heading_deg * 100.0f);
 			int32_t roll_cdeg = (int32_t)lroundf(orientation.roll_deg * 100.0f);
 			int32_t pitch_cdeg = (int32_t)lroundf(orientation.pitch_deg * 100.0f);
@@ -536,10 +545,15 @@ int main(void)
 			uint32_t roll_abs = (uint32_t)(roll_cdeg < 0 ? -roll_cdeg : roll_cdeg);
 			uint32_t pitch_abs = (uint32_t)(pitch_cdeg < 0 ? -pitch_cdeg : pitch_cdeg);
 
-			printf("ANGLES H=%s%lu.%02lu R=%s%lu.%02lu P=%s%lu.%02lu deg\r\n",
+			printf("ANGLES H=%s%lu.%02lu R=%s%lu.%02lu P=%s%lu.%02lu deg CAL=0x%02X SYS=%u GYR=%u ACC=%u MAG=%u\r\n",
 			       heading_cdeg < 0 ? "-" : "", (unsigned long)(heading_abs / 100U), (unsigned long)(heading_abs % 100U),
 			       roll_cdeg < 0 ? "-" : "", (unsigned long)(roll_abs / 100U), (unsigned long)(roll_abs % 100U),
-			       pitch_cdeg < 0 ? "-" : "", (unsigned long)(pitch_abs / 100U), (unsigned long)(pitch_abs % 100U));
+			       pitch_cdeg < 0 ? "-" : "", (unsigned long)(pitch_abs / 100U), (unsigned long)(pitch_abs % 100U),
+			       (unsigned int)orientation.calibration,
+			       (unsigned int)((orientation.calibration >> 6) & 3U),
+			       (unsigned int)((orientation.calibration >> 4) & 3U),
+			       (unsigned int)((orientation.calibration >> 2) & 3U),
+			       (unsigned int)(orientation.calibration & 3U));
 			telemetry_last_tick = HAL_GetTick();
 		}
 		/* END TELEMETRY */

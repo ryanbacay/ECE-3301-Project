@@ -14,6 +14,7 @@ static const uint16_t palette[16] = {
 /* Only 480 extra pixel bytes in RAM, rather than a 115,200-byte RGB frame. */
 static uint8_t row_pixels[DISPLAY_WIDTH * 2U];
 static uint8_t initialized;
+static uint8_t flipped;
 
 /* Plain 5x7 block letters and digits, held in flash. No font library.
  * Each byte is one column; bit 0 is the top pixel.
@@ -274,6 +275,11 @@ HAL_StatusTypeDef Display_Init(void)
     return result;
 }
 
+void Display_SetFlipped(uint8_t rotate)
+{
+    flipped = rotate != 0U;
+}
+
 HAL_StatusTypeDef Display_Update(const uint8_t *buffer)
 {
     if (!initialized) return HAL_ERROR;
@@ -291,12 +297,16 @@ HAL_StatusTypeDef Display_Update(const uint8_t *buffer)
     result = HAL_SPI_Transmit(&hspi1,&ram_write,1,100);
     HAL_GPIO_WritePin(DC_Pin_GPIO_Port,DC_Pin_Pin,GPIO_PIN_SET);
     for (unsigned int y = 0; y < DISPLAY_HEIGHT && result == HAL_OK; y++) {
-        for (unsigned int x = 0; x < DISPLAY_WIDTH; x++) {
-            uint8_t packed = buffer ? buffer[(y*DISPLAY_WIDTH+x)/2U] : 0;
-            uint8_t index = (x & 1U) ? packed & 0x0FU : packed >> 4;
-            uint16_t color = palette[index];
-            row_pixels[2U*x] = (uint8_t)(color >> 8); /* MSB first */
-            row_pixels[2U*x+1U] = (uint8_t)color;
+        unsigned int source_y = flipped ? DISPLAY_HEIGHT - 1U - y : y;
+        for (unsigned int x = 0; x < DISPLAY_WIDTH; x += 2U) {
+            unsigned int source_pair = flipped ? (DISPLAY_WIDTH - 2U - x) / 2U : x / 2U;
+            uint8_t packed = buffer ? buffer[source_y * (DISPLAY_WIDTH / 2U) + source_pair] : 0;
+            uint16_t first = palette[flipped ? packed & 0x0FU : packed >> 4];
+            uint16_t second = palette[flipped ? packed >> 4 : packed & 0x0FU];
+            row_pixels[2U*x] = (uint8_t)(first >> 8);
+            row_pixels[2U*x+1U] = (uint8_t)first;
+            row_pixels[2U*x+2U] = (uint8_t)(second >> 8);
+            row_pixels[2U*x+3U] = (uint8_t)second;
         }
         result = HAL_SPI_Transmit(&hspi1,row_pixels,sizeof(row_pixels),100);
     }

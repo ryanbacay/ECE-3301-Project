@@ -46,8 +46,12 @@ HAL_StatusTypeDef BNO055_Init(I2C_HandleTypeDef *bus)
     if (write_reg(bus, 0x3E, 0x00) != HAL_OK)
         return HAL_ERROR;
 
-    /* Remap the sensor X/Y axes for the board's physical mounting. */
+    /* Heading references remapped +Y: map it to the sensor's physical +X.
+     * Negating remapped X keeps this swap a valid right-handed rotation (P0).
+     */
     if (write_reg(bus, 0x41, 0x21) != HAL_OK)
+        return HAL_ERROR;
+    if (write_reg(bus, 0x42, 0x04) != HAL_OK)
         return HAL_ERROR;
 
     // Set angle units to degrees
@@ -81,10 +85,11 @@ HAL_StatusTypeDef BNO055_Init(I2C_HandleTypeDef *bus)
 
 HAL_StatusTypeDef BNO055_Read(I2C_HandleTypeDef *bus, BNO055_Data *out)
 {
-    uint8_t euler[6], mag[6], cal;
+    uint8_t euler[6], mag[6], gravity[6], cal;
     /* Publish only after all transactions succeed. */
     if (read_reg(bus, 0x1A, euler, 6) != HAL_OK) return HAL_ERROR;
     if (read_reg(bus, 0x0E, mag, 6) != HAL_OK) return HAL_ERROR;
+    if (read_reg(bus, 0x2E, gravity, 6) != HAL_OK) return HAL_ERROR;
     if (read_reg(bus, 0x35, &cal, 1) != HAL_OK) return HAL_ERROR;
     /* No additional heading offset is needed for the current mounting. */
     out->heading_deg = signed_word(euler) / 16.0f;
@@ -95,6 +100,9 @@ HAL_StatusTypeDef BNO055_Read(I2C_HandleTypeDef *bus, BNO055_Data *out)
     out->mag_x_uT = signed_word(mag) / 16.0f;
     out->mag_y_uT = signed_word(mag + 2) / 16.0f;
     out->mag_z_uT = signed_word(mag + 4) / 16.0f;
+    out->gravity_x_mps2 = signed_word(gravity) / 100.0f;
+    out->gravity_y_mps2 = signed_word(gravity + 2) / 100.0f;
+    out->gravity_z_mps2 = signed_word(gravity + 4) / 100.0f;
     out->calibration = cal;
     return HAL_OK;
 }

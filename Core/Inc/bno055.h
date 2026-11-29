@@ -4,6 +4,7 @@
 typedef struct {
     float heading_deg, roll_deg, pitch_deg;
     float mag_x_uT, mag_y_uT, mag_z_uT;
+    float gravity_x_mps2, gravity_y_mps2, gravity_z_mps2;
     uint8_t calibration; /* Bits 7:6 system, 5:4 gyro, 3:2 accel, 1:0 mag. */
 } BNO055_Data;
 HAL_StatusTypeDef BNO055_Init(I2C_HandleTypeDef *bus);

@@ -28,6 +28,9 @@ HAL_StatusTypeDef Display_Init(void);
 void Display_DrawLevel(uint8_t *buffer, float angle_deg);
 void Display_DrawCompass(uint8_t *buffer, float heading_deg);
 
+/* Rotate the next and subsequent frames by 180 degrees when flipped is nonzero. */
+void Display_SetFlipped(uint8_t flipped);
+
 /* Convert the packed buffer to RGB565 one row at a time and send to the TFT.
  * Call from main(), not an ISR. A zero-filled buffer (or NULL) clears to black.
  * Drawing and transfer must not run concurrently; this is a blocking driver.
