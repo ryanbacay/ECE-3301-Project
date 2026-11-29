@@ -283,7 +283,12 @@ static void calculate_compass() {
 static void generate_levelframe() {
 	/* Use signed roll directly; levelVector currently stores unsigned values. */
 	Display_SetFlipped(level_display_flipped);
-	Display_DrawLevel(frame_buffer, -orientation.roll_deg);
+	float display_angle = -orientation.roll_deg;
+	if (level_display_flipped) {
+		/* Correct the repeatable 1-degree offset on the upside-down side. */
+		display_angle += 1.0f;
+	}
+	Display_DrawLevel(frame_buffer, display_angle);
 }
 
 static void generate_headingframe() {
