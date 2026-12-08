@@ -23,7 +23,9 @@
 /* USER CODE BEGIN Includes */
 #include "bno055.h"
 #include "display.h"
-#include <string.h>
+#include "button.h"
+#include "calibration.h"
+#include "telemetry.h"
 #include <math.h>
 /* USER CODE END Includes */
 
@@ -39,22 +41,7 @@
 
 #define REFRESH_RATE 33 // 1/33ms ~ 30 FPS target
 
-/* BEGIN TELEMETRY: remove this block and its use in the main loop to disable. */
-#define TELEMETRY_PERIOD_MS 500U
-/* END TELEMETRY */
-
-#define CALIBRATION_HOLD_MS 5000U
-#define BUTTON_DEBOUNCE_MS 25U
-/* Profiles saved with the previous axis signs must not be restored. */
-#define CALIBRATION_FLASH_MAGIC 0x43414C32U
-
-#define SCREEN_WIDTH  240
-#define SCREEN_HEIGHT 240
-
-/* Assumes remapped sensor +Y points toward the top of the unflipped display.
- * Change this expression to +/- gravity_x_mps2 or +/- gravity_y_mps2 to
- * match the sensor's physical mounting. Positive means the display top is up.
- */
+/* The remapped sensor +Y points toward the top of the unflipped display. */
 #define DISPLAY_UP_GRAVITY(data) ((data).gravity_y_mps2)
 #define DISPLAY_FLIP_THRESHOLD_MPS2 4.0f
 
@@ -81,37 +68,12 @@ TIM_HandleTypeDef htim2;
 TIM_HandleTypeDef htim3;
 
 /* USER CODE BEGIN PV */
-extern const uint8_t __calibration_flash_start[FLASH_PAGE_SIZE];
-#define CALIBRATION_FLASH_ADDRESS ((uint32_t)(uintptr_t)__calibration_flash_start)
-
 volatile uint8_t Display_State = LEVEL_MODE;
-volatile uint8_t User_Button_Down = 0;
-volatile uint8_t Calibration_Request = 0;
-volatile uint8_t Calibration_Hold_Handled = 0;
-volatile uint32_t User_Button_Tick = 0;
-volatile uint32_t User_Button_Edge_Tick = 0;
-
 volatile uint32_t DisplayRefresh_tick = 0;
 
 
-volatile uint16_t AccelVector[2] = { 0 };
-volatile uint16_t gyroVector[2] = { 0 };
-volatile uint16_t gravityVector[3] = { 0 }; //dunno if we need this
-
-volatile uint16_t headingVector[2] = { 0 }; //compass vectors
-volatile uint16_t levelVector[2] = { 0 };  //level vectors
-
 volatile uint8_t Data_Ready = 0;
-
-volatile float compassHeading = 0.0f;
-volatile uint8_t compassDirection = 0;
-volatile float tiltX = 0.0f;
-volatile float tiltY = 0.0f;
-
-const char *compassString;
-
-
-uint8_t frame_buffer[SCREEN_WIDTH * SCREEN_HEIGHT / 2];
+static uint8_t frame_buffer[DISPLAY_BUFFER_SIZE];
 
 BNO055_Data orientation;
 static uint8_t level_display_flipped;
@@ -129,19 +91,11 @@ static void MX_I2C3_Init(void);
 static void MX_SPI1_Init(void);
 /* USER CODE BEGIN PFP */
 
-static void read_level(); 			 //Terry
-static void read_heading(); 		 //Terry
-static void calculate_level(); 	 	 //Ryan
-static void calculate_compass(); 	 //Brady
-static void generate_levelframe(); 	 //Ethan
-static void generate_headingframe(); //Ethan
-static void update_display();  		 //Alexander
+static void generate_levelframe(void);
+static void generate_headingframe(void);
+static void update_display(void);
 static HAL_StatusTypeDef read_orientation(void);
-static void update_button(void);
-static uint32_t calibration_checksum(const uint8_t *profile);
-static uint8_t load_calibration_profile(uint8_t *profile);
-static HAL_StatusTypeDef save_calibration_profile(const uint8_t *profile);
-static HAL_StatusTypeDef calibrate_and_save(void);
+static void update_sensor_display(void);
 
 /* USER CODE END PFP */
 
@@ -149,30 +103,11 @@ static HAL_StatusTypeDef calibrate_and_save(void);
 /* USER CODE BEGIN 0 */
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
 	if (GPIO_Pin == User_Button_Pin) {
-		User_Button_Edge_Tick = HAL_GetTick();
+		Button_OnEdge();
 	} else if (GPIO_Pin == Data_Ready_Pin) {
 		Data_Ready = 1;
 	}
 }
-
-static void update_button(void) {
-	/* Take a consistent snapshot of the edge timestamp and pin state. */
-	uint32_t primask = __get_PRIMASK();
-	__disable_irq();
-	uint32_t now = HAL_GetTick();
-	uint8_t down = HAL_GPIO_ReadPin(User_Button_GPIO_Port, User_Button_Pin) == GPIO_PIN_SET;
-	if ((now - User_Button_Edge_Tick) >= BUTTON_DEBOUNCE_MS && down != User_Button_Down) {
-		User_Button_Down = down;
-		if (down) {
-			Display_State = !Display_State;
-			User_Button_Tick = now;
-		} else {
-			Calibration_Hold_Handled = 0;
-		}
-	}
-	if (!primask) __enable_irq();
-}
-
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
 	// 1 ms timer
@@ -199,89 +134,7 @@ static HAL_StatusTypeDef read_orientation(void) {
 	return result;
 }
 
-static void read_level() {
-	if (read_orientation() == HAL_OK)
-	    {
-		        // Store roll angle
-		        levelVector[0] =
-		            (int16_t)(orientation.roll_deg * 100.0f);
-
-		        // Store pitch angle
-		        levelVector[1] =
-		            (int16_t)(orientation.pitch_deg * 100.0f);
-	    }
-	//run the sensor in 9DOF fusion mode
-	//pwetty pwease enable ACC_BSX_DRDY interrupt, and clear at end of data read
-
-	//format vector info as Vector[]= {x,y,z};
-
-}
-
-static void read_heading() {
-	if (read_orientation() == HAL_OK)
-	    {
-	        headingVector[0] =
-	            (uint16_t)(orientation.heading_deg);
-	    }
-}
-
-static void calculate_level() {
-
-		tiltX = levelVector[0] / 100.0f;
-	    tiltY = levelVector[1] / 100.0f;
-}
-
-static void calculate_compass() {
-
-
-
-
-	uint16_t Heading = headingVector[0];  //read heading
-
-	compassHeading = Heading;
-
-
-
-	if (compassHeading >= 337.5f ||
-	        compassHeading < 22.5f)
-	    {
-	        compassString = "North";  // North
-	    }
-	    else if (compassHeading < 67.5f)
-	    {
-	        compassString = "North-East";  // North-east
-	    }
-	    else if (compassHeading < 112.5f)
-	    {
-	        compassString = "East";  // East
-	    }
-	    else if (compassHeading < 157.5f)
-	    {
-	        compassString = "South-East";  // South-east
-	    }
-	    else if (compassHeading < 202.5f)
-	    {
-	        compassString = "South";  // South
-	    }
-	    else if (compassHeading < 247.5f)
-	    {
-	        compassString = "South-West";  // South-west
-	    }
-	    else if (compassHeading < 292.5f)
-	    {
-	        compassString = "West";  // West
-	    }
-	    else
-	    {
-	        compassString = "North-West";  // Northwest
-	    }
-
-
-
-}
-
-static void generate_levelframe() {
-	/* Use signed roll directly; levelVector currently stores unsigned values. */
+static void generate_levelframe(void) {
 	Display_SetFlipped(level_display_flipped);
 	float display_angle = -orientation.roll_deg;
 	if (level_display_flipped) {
@@ -291,91 +144,32 @@ static void generate_levelframe() {
 	Display_DrawLevel(frame_buffer, display_angle);
 }
 
-static void generate_headingframe() {
+static void generate_headingframe(void) {
     Display_SetFlipped(0);
     Display_DrawCompass(frame_buffer, orientation.heading_deg);
 }
 
-static void update_display() {
+static void update_display(void) {
 	if (Display_Update(frame_buffer) != HAL_OK) {
 		Error_Handler();
 	}
 }
 
-static uint32_t calibration_checksum(const uint8_t *profile)
+static void update_sensor_display(void)
 {
-    uint32_t checksum = CALIBRATION_FLASH_MAGIC;
-    for (uint8_t i = 0; i < 22; i++)
-        checksum = (checksum << 5) - checksum + profile[i];
-    return checksum;
-}
-
-static uint8_t load_calibration_profile(uint8_t *profile)
-{
-    const uint8_t *stored = (const uint8_t *)CALIBRATION_FLASH_ADDRESS;
-    uint32_t magic;
-    uint32_t checksum;
-
-    memcpy(&magic, stored, sizeof(magic));
-    memcpy(profile, stored + 4, 22);
-    memcpy(&checksum, stored + 28, sizeof(checksum));
-    return magic == CALIBRATION_FLASH_MAGIC &&
-           checksum == calibration_checksum(profile);
-}
-
-static HAL_StatusTypeDef save_calibration_profile(const uint8_t *profile)
-{
-    uint8_t record[32] = {0};
-    uint32_t magic = CALIBRATION_FLASH_MAGIC;
-    uint32_t checksum = calibration_checksum(profile);
-    FLASH_EraseInitTypeDef erase = {0};
-    uint32_t error = 0;
-
-    memcpy(record, &magic, sizeof(magic));
-    memcpy(record + 4, profile, 22);
-    memcpy(record + 28, &checksum, sizeof(checksum));
-
-    if (HAL_FLASH_Unlock() != HAL_OK) return HAL_ERROR;
-    erase.TypeErase = FLASH_TYPEERASE_PAGES;
-    erase.Banks = FLASH_BANK_1;
-    erase.Page = (CALIBRATION_FLASH_ADDRESS - FLASH_BASE) / FLASH_PAGE_SIZE;
-    erase.NbPages = 1U;
-    if (HAL_FLASHEx_Erase(&erase, &error) != HAL_OK) {
-        HAL_FLASH_Lock();
-        return HAL_ERROR;
+    /* Poll at the refresh interval as a fallback when INT is disconnected. */
+    if (!Data_Ready && DisplayRefresh_tick < REFRESH_RATE) return;
+    Data_Ready = 0;
+    (void)read_orientation();
+    if (Display_State != LEVEL_MODE && Display_State != COMPASS_MODE) {
+        Display_State = LEVEL_MODE;
+    } else if (DisplayRefresh_tick >= REFRESH_RATE) {
+        DisplayRefresh_tick = 0;
+        if (Display_State == LEVEL_MODE) generate_levelframe();
+        else generate_headingframe();
+        update_display();
     }
-    for (uint32_t offset = 0; offset < sizeof(record); offset += 8U) {
-        uint64_t word;
-        memcpy(&word, record + offset, sizeof(word));
-        if (HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD,
-                              CALIBRATION_FLASH_ADDRESS + offset, word) != HAL_OK) {
-            HAL_FLASH_Lock();
-            return HAL_ERROR;
-        }
-    }
-    HAL_FLASH_Lock();
-    return HAL_OK;
-}
-
-static HAL_StatusTypeDef calibrate_and_save(void)
-{
-    uint8_t status = 0;
-    uint8_t profile[22];
-    uint32_t report = HAL_GetTick();
-
-    printf("Calibration started: hold sensor still, then move through six faces and a figure-eight.\r\n");
-    while (status != 0xFFU) {
-        if (BNO055_GetCalibrationStatus(&hi2c3, &status) != HAL_OK)
-            return HAL_ERROR;
-        if ((HAL_GetTick() - report) >= 1000U) {
-            report = HAL_GetTick();
-            printf("Calibration status: 0x%02X\r\n", status);
-        }
-        HAL_Delay(100);
-    }
-    if (BNO055_ReadCalibrationProfile(&hi2c3, profile) != HAL_OK)
-        return HAL_ERROR;
-    return save_calibration_profile(profile);
+    if (BNO055_ClearInterrupt(&hi2c3) != HAL_OK) Error_Handler();
 }
 
 /* USER CODE END 0 */
@@ -455,8 +249,8 @@ int main(void)
       Error_Handler();
   }
   printf("BNO055 init OK\r\n");
-  uint8_t saved_calibration[22];
-  if (load_calibration_profile(saved_calibration)) {
+  uint8_t saved_calibration[BNO055_CALIBRATION_PROFILE_SIZE];
+  if (Calibration_Load(saved_calibration)) {
       if (BNO055_ApplyCalibrationProfile(&hi2c3, saved_calibration) != HAL_OK)
           Error_Handler();
       printf("Saved BNO055 calibration restored\r\n");
@@ -472,97 +266,20 @@ int main(void)
   /* Initialize leds */
   BSP_LED_Init(LED_GREEN);
 
-  /* Initialize COM1 port (115200, 8 bits (7-bit data + 1 stop bit), no parity */
-  BspCOMInit.BaudRate   = 115200;
-  BspCOMInit.WordLength = COM_WORDLENGTH_8B;
-  BspCOMInit.StopBits   = COM_STOPBITS_1;
-  BspCOMInit.Parity     = COM_PARITY_NONE;
-  BspCOMInit.HwFlowCtl  = COM_HWCONTROL_NONE;
-  if (BSP_COM_Init(COM1, &BspCOMInit) != BSP_ERROR_NONE)
-  {
-    Error_Handler();
-  }
-
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
 	while (1) {
-		/* BEGIN TELEMETRY: periodic angle output over the USB VCOM port. */
-		static uint32_t telemetry_last_tick = 0;
-		/* END TELEMETRY */
-
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-		update_button();
-		if (User_Button_Down && !Calibration_Hold_Handled &&
-		    (HAL_GetTick() - User_Button_Tick) >= CALIBRATION_HOLD_MS) {
-			Calibration_Hold_Handled = 1;
-			Calibration_Request = 1;
+		uint8_t button_events = Button_Update();
+		if (button_events & BUTTON_EVENT_PRESS) Display_State = !Display_State;
+		if (button_events & BUTTON_EVENT_HOLD) {
+			HAL_StatusTypeDef result = Calibration_Run(&hi2c3);
+			printf("Calibration %s\r\n", result == HAL_OK ? "saved" : "failed");
 		}
-		if (!User_Button_Down) Calibration_Hold_Handled = 0;
-		if (Calibration_Request) {
-			Calibration_Request = 0;
-			HAL_StatusTypeDef calibration_result = calibrate_and_save();
-			printf("Calibration %s\r\n",
-			       calibration_result == HAL_OK ? "saved" : "failed");
-		}
-
-		/* Poll at the refresh interval as a fallback when INT is disconnected. */
-		if (Data_Ready || DisplayRefresh_tick >= REFRESH_RATE) {
-			Data_Ready=0;
-			if (Display_State == LEVEL_MODE) {
-				read_level();
-				calculate_level();
-				if (DisplayRefresh_tick >= REFRESH_RATE) {
-					DisplayRefresh_tick = 0;
-					generate_levelframe();
-					update_display();
-				}
-			} else if (Display_State == COMPASS_MODE) {
-				read_heading();
-				calculate_compass();
-				if (DisplayRefresh_tick >= REFRESH_RATE) {
-					DisplayRefresh_tick = 0;
-					generate_headingframe();
-					update_display();
-				}
-			} else {
-				Display_State = LEVEL_MODE;
-			}
-			if (BNO055_ClearInterrupt(&hi2c3) != HAL_OK)
-			{
-			    Error_Handler();
-			}
-		}
-		/* BEGIN TELEMETRY: remove this block to disable angle output. */
-		if ((HAL_GetTick() - telemetry_last_tick) >= TELEMETRY_PERIOD_MS) {
-			telemetry_last_tick = HAL_GetTick();
-			/* Poll directly so telemetry also works without the INT connection. */
-			if (read_orientation() != HAL_OK) {
-				printf("ANGLE read failed, I2C error=0x%08lX\r\n",
-				       (unsigned long)HAL_I2C_GetError(&hi2c3));
-				continue;
-			}
-			int32_t heading_cdeg = (int32_t)lroundf(orientation.heading_deg * 100.0f);
-			int32_t roll_cdeg = (int32_t)lroundf(orientation.roll_deg * 100.0f);
-			int32_t pitch_cdeg = (int32_t)lroundf(orientation.pitch_deg * 100.0f);
-			uint32_t heading_abs = (uint32_t)(heading_cdeg < 0 ? -heading_cdeg : heading_cdeg);
-			uint32_t roll_abs = (uint32_t)(roll_cdeg < 0 ? -roll_cdeg : roll_cdeg);
-			uint32_t pitch_abs = (uint32_t)(pitch_cdeg < 0 ? -pitch_cdeg : pitch_cdeg);
-
-			printf("ANGLES H=%s%lu.%02lu R=%s%lu.%02lu P=%s%lu.%02lu deg CAL=0x%02X SYS=%u GYR=%u ACC=%u MAG=%u\r\n",
-			       heading_cdeg < 0 ? "-" : "", (unsigned long)(heading_abs / 100U), (unsigned long)(heading_abs % 100U),
-			       roll_cdeg < 0 ? "-" : "", (unsigned long)(roll_abs / 100U), (unsigned long)(roll_abs % 100U),
-			       pitch_cdeg < 0 ? "-" : "", (unsigned long)(pitch_abs / 100U), (unsigned long)(pitch_abs % 100U),
-			       (unsigned int)orientation.calibration,
-			       (unsigned int)((orientation.calibration >> 6) & 3U),
-			       (unsigned int)((orientation.calibration >> 4) & 3U),
-			       (unsigned int)((orientation.calibration >> 2) & 3U),
-			       (unsigned int)(orientation.calibration & 3U));
-			telemetry_last_tick = HAL_GetTick();
-		}
-		/* END TELEMETRY */
-		//HAL_IWDG_Refresh(&hiwdg); //needs to be kicked every 250ms
+		update_sensor_display();
+		Telemetry_Update(&hi2c3, &orientation, read_orientation);
 	}
 
   /* USER CODE END 3 */

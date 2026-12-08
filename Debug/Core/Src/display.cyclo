@@ -11,4 +11,5 @@
 ../Core/Src/display.c:217:26:command	3
 ../Core/Src/display.c:230:19:Display_Init	10
 ../Core/Src/display.c:278:6:Display_SetFlipped	1
-../Core/Src/display.c:283:19:Display_Update	12
+../Core/Src/display.c:284:13:encode_row	7
+../Core/Src/display.c:299:19:Display_Update	6

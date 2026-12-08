@@ -1,6 +1,9 @@
 #ifndef BNO055_H
 #define BNO055_H
 #include "stm32g4xx_hal.h"
+
+#define BNO055_CALIBRATION_PROFILE_SIZE 22U
+
 typedef struct {
     float heading_deg, roll_deg, pitch_deg;
     float mag_x_uT, mag_y_uT, mag_z_uT;

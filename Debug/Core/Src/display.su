@@ -11,4 +11,5 @@
 ../Core/Src/display.c:217:26:command	24	static
 ../Core/Src/display.c:230:19:Display_Init	16	static
 ../Core/Src/display.c:278:6:Display_SetFlipped	16	static
-../Core/Src/display.c:283:19:Display_Update	56	static
+../Core/Src/display.c:284:13:encode_row	40	static
+../Core/Src/display.c:299:19:Display_Update	40	static

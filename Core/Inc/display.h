@@ -37,34 +37,4 @@ void Display_SetFlipped(uint8_t flipped);
  */
 HAL_StatusTypeDef Display_Update(const uint8_t *buffer);
 
-/* Integration additions for the owner of main.c (no existing files supplied):
- *
- * In USER CODE BEGIN Includes:
- *   #include "display.h"
- *   #include <math.h>    // existing telemetry uses lroundf()
- *   #include <string.h>  // existing sleep code uses memset()
- *
- * In USER CODE BEGIN 2, before BNO055 initialization:
- *   if (Display_Init() != HAL_OK) { Error_Handler(); }
- *   Display_DrawLevel(frame_buffer, NAN); // --- until the first sensor reading
- *   if (Display_Update(frame_buffer) != HAL_OK) { Error_Handler(); }
- *
- * Inside the EXISTING empty generate_levelframe():
- *   Display_DrawLevel(frame_buffer, orientation.roll_deg);
- *
- * Inside the EXISTING empty generate_headingframe():
- *   Display_DrawCompass(frame_buffer, compassHeading);
- *
- * Inside the EXISTING empty update_display():
- *   if (Display_Update(frame_buffer) != HAL_OK) { Error_Handler(); }
- *
- * Use orientation.roll_deg because the existing unsigned levelVector/tiltX
- * calculation loses the sign of negative angles. The team should fix that
- * calculation separately. Confirm sensor mounting gives positive roll when
- * tilted right; negate roll in the wrapper if the physical mounting reverses it.
- * Adding these two files alone cannot replace the static empty main.c hooks.
- * Sensor INT/PB6 must work for the existing main loop to request new frames.
- * Initialize SPI1 only before Display_Init(), not again afterward.
- */
-
 #endif

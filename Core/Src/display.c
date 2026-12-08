@@ -280,6 +280,22 @@ void Display_SetFlipped(uint8_t rotate)
     flipped = rotate != 0U;
 }
 
+/* Expand a packed palette row to the RGB565 byte order expected by the TFT. */
+static void encode_row(const uint8_t *buffer, unsigned int y)
+{
+    unsigned int source_y = flipped ? DISPLAY_HEIGHT - 1U - y : y;
+    for (unsigned int x = 0; x < DISPLAY_WIDTH; x += 2U) {
+        unsigned int source_pair = flipped ? (DISPLAY_WIDTH - 2U - x) / 2U : x / 2U;
+        uint8_t packed = buffer ? buffer[source_y * (DISPLAY_WIDTH / 2U) + source_pair] : 0;
+        uint16_t first = palette[flipped ? packed & 0x0FU : packed >> 4];
+        uint16_t second = palette[flipped ? packed >> 4 : packed & 0x0FU];
+        row_pixels[2U*x] = (uint8_t)(first >> 8);
+        row_pixels[2U*x+1U] = (uint8_t)first;
+        row_pixels[2U*x+2U] = (uint8_t)(second >> 8);
+        row_pixels[2U*x+3U] = (uint8_t)second;
+    }
+}
+
 HAL_StatusTypeDef Display_Update(const uint8_t *buffer)
 {
     if (!initialized) return HAL_ERROR;
@@ -297,17 +313,7 @@ HAL_StatusTypeDef Display_Update(const uint8_t *buffer)
     result = HAL_SPI_Transmit(&hspi1,&ram_write,1,100);
     HAL_GPIO_WritePin(DC_Pin_GPIO_Port,DC_Pin_Pin,GPIO_PIN_SET);
     for (unsigned int y = 0; y < DISPLAY_HEIGHT && result == HAL_OK; y++) {
-        unsigned int source_y = flipped ? DISPLAY_HEIGHT - 1U - y : y;
-        for (unsigned int x = 0; x < DISPLAY_WIDTH; x += 2U) {
-            unsigned int source_pair = flipped ? (DISPLAY_WIDTH - 2U - x) / 2U : x / 2U;
-            uint8_t packed = buffer ? buffer[source_y * (DISPLAY_WIDTH / 2U) + source_pair] : 0;
-            uint16_t first = palette[flipped ? packed & 0x0FU : packed >> 4];
-            uint16_t second = palette[flipped ? packed >> 4 : packed & 0x0FU];
-            row_pixels[2U*x] = (uint8_t)(first >> 8);
-            row_pixels[2U*x+1U] = (uint8_t)first;
-            row_pixels[2U*x+2U] = (uint8_t)(second >> 8);
-            row_pixels[2U*x+3U] = (uint8_t)second;
-        }
+        encode_row(buffer, y);
         result = HAL_SPI_Transmit(&hspi1,row_pixels,sizeof(row_pixels),100);
     }
     HAL_GPIO_WritePin(DISPLAY_TFT_CS_PORT,DISPLAY_TFT_CS_PIN,GPIO_PIN_SET);

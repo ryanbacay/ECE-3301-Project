@@ -1,0 +1,2 @@
+../Core/Src/button.c:12:6:Button_OnEdge	8	static
+../Core/Src/button.c:17:9:Button_Update	32	static,ignoring_inline_asm
