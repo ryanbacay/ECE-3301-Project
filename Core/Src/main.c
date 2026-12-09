@@ -65,7 +65,6 @@ IWDG_HandleTypeDef hiwdg;
 SPI_HandleTypeDef hspi1;
 
 TIM_HandleTypeDef htim2;
-TIM_HandleTypeDef htim3;
 
 /* USER CODE BEGIN PV */
 volatile uint8_t Display_State = LEVEL_MODE;
@@ -85,10 +84,9 @@ void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_CORDIC_Init(void);
 static void MX_TIM2_Init(void);
-static void MX_TIM3_Init(void);
 static void MX_IWDG_Init(void);
-static void MX_I2C3_Init(void);
 static void MX_SPI1_Init(void);
+static void MX_I2C3_Init(void);
 /* USER CODE BEGIN PFP */
 
 static void generate_levelframe(void);
@@ -110,17 +108,9 @@ void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin) {
 }
 
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
-	// 1 ms timer
+	/* TIM2 provides the 1 ms display refresh tick. */
 	if (htim->Instance == TIM2) {
 		DisplayRefresh_tick++;
-		//fill as needed
-
-	}
-
-	// 100 us timer
-	else if (htim->Instance == TIM3) {
-		//fill as needed
-
 	}
 }
 
@@ -205,11 +195,13 @@ int main(void)
   MX_GPIO_Init();
   MX_CORDIC_Init();
   MX_TIM2_Init();
-  MX_TIM3_Init();
-  //MX_IWDG_Init();
-  MX_I2C3_Init();
+  MX_IWDG_Init();
   MX_SPI1_Init();
+  MX_I2C3_Init();
   /* USER CODE BEGIN 2 */
+
+  /* Start before device initialization so a stalled startup is also reset. */
+  MX_IWDG_Init();
 	
   /* Initialize the TFT after GPIO and SPI1, then show an initial level frame. */
   if (Display_Init() != HAL_OK)
@@ -219,7 +211,7 @@ int main(void)
   Display_DrawLevel(frame_buffer, NAN); /* No sensor reading available yet. */
   update_display();
 	
-  /* Initialize COM1 port (115200, 8 bits (7-bit data + 1 stop bit), no parity */
+  /* Initialize COM1 at 115200 baud, 8 data bits, 1 stop bit, no parity. */
   BspCOMInit.BaudRate   = 115200;
   BspCOMInit.WordLength = COM_WORDLENGTH_8B;
   BspCOMInit.StopBits   = COM_STOPBITS_1;
@@ -230,17 +222,7 @@ int main(void)
     Error_Handler();
   }
 
-  /* BEGIN TELEMETRY: remove this line with the other telemetry blocks. */
   printf("VCOM online\r\n");
-  /* END TELEMETRY */
-
-  /* BEGIN I2C TEST: remove this block after the sensor bus is verified. */
-  uint8_t test_chip_id = 0;
-  HAL_StatusTypeDef test_status = BNO055_I2C_Test(&hi2c3, &test_chip_id);
-  printf("I2C test: %s, chip ID=0x%02X, error=0x%08lX\r\n",
-         test_status == HAL_OK ? "OK" : "FAIL", test_chip_id,
-         (unsigned long)HAL_I2C_GetError(&hi2c3));
-  /* END I2C TEST */
 
   if (BNO055_Init(&hi2c3) != HAL_OK)
   {
@@ -256,15 +238,23 @@ int main(void)
       printf("Saved BNO055 calibration restored\r\n");
   }
 
- // MX_IWDG_Init(); // Moved in front of BNOO055_Init to prevent watchdog reset
-
 	HAL_TIM_Base_Start_IT(&htim2);
-	HAL_TIM_Base_Start_IT(&htim3);
 
   /* USER CODE END 2 */
 
   /* Initialize leds */
   BSP_LED_Init(LED_GREEN);
+
+  /* Initialize COM1 port (115200, 8 bits (7-bit data + 1 stop bit), no parity */
+  BspCOMInit.BaudRate   = 115200;
+  BspCOMInit.WordLength = COM_WORDLENGTH_8B;
+  BspCOMInit.StopBits   = COM_STOPBITS_1;
+  BspCOMInit.Parity     = COM_PARITY_NONE;
+  BspCOMInit.HwFlowCtl  = COM_HWCONTROL_NONE;
+  if (BSP_COM_Init(COM1, &BspCOMInit) != BSP_ERROR_NONE)
+  {
+    Error_Handler();
+  }
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
@@ -272,6 +262,7 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+		HAL_IWDG_Refresh(&hiwdg);
 		uint8_t button_events = Button_Update();
 		if (button_events & BUTTON_EVENT_PRESS) Display_State = !Display_State;
 		if (button_events & BUTTON_EVENT_HOLD) {
@@ -422,9 +413,9 @@ static void MX_IWDG_Init(void)
 
   /* USER CODE END IWDG_Init 1 */
   hiwdg.Instance = IWDG;
-  hiwdg.Init.Prescaler = IWDG_PRESCALER_32;
-  hiwdg.Init.Window = 249;
-  hiwdg.Init.Reload = 249;
+  hiwdg.Init.Prescaler = IWDG_PRESCALER_64;
+  hiwdg.Init.Window = 4095;
+  hiwdg.Init.Reload = 1999;
   if (HAL_IWDG_Init(&hiwdg) != HAL_OK)
   {
     Error_Handler();
@@ -521,51 +512,6 @@ static void MX_TIM2_Init(void)
 }
 
 /**
-  * @brief TIM3 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_TIM3_Init(void)
-{
-
-  /* USER CODE BEGIN TIM3_Init 0 */
-
-  /* USER CODE END TIM3_Init 0 */
-
-  TIM_ClockConfigTypeDef sClockSourceConfig = {0};
-  TIM_MasterConfigTypeDef sMasterConfig = {0};
-
-  /* USER CODE BEGIN TIM3_Init 1 */
-
-  /* USER CODE END TIM3_Init 1 */
-  htim3.Instance = TIM3;
-  htim3.Init.Prescaler = 0;
-  htim3.Init.CounterMode = TIM_COUNTERMODE_UP;
-  htim3.Init.Period = 16999;
-  htim3.Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
-  htim3.Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
-  if (HAL_TIM_Base_Init(&htim3) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sClockSourceConfig.ClockSource = TIM_CLOCKSOURCE_INTERNAL;
-  if (HAL_TIM_ConfigClockSource(&htim3, &sClockSourceConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  sMasterConfig.MasterOutputTrigger = TIM_TRGO_RESET;
-  sMasterConfig.MasterSlaveMode = TIM_MASTERSLAVEMODE_DISABLE;
-  if (HAL_TIMEx_MasterConfigSynchronization(&htim3, &sMasterConfig) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN TIM3_Init 2 */
-
-  /* USER CODE END TIM3_Init 2 */
-
-}
-
-/**
   * @brief GPIO Initialization Function
   * @param None
   * @retval None
@@ -603,7 +549,7 @@ static void MX_GPIO_Init(void)
 
   /*Configure GPIO pin : User_Button_Pin */
   GPIO_InitStruct.Pin = User_Button_Pin;
-  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING_FALLING;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_PULLDOWN;
   HAL_GPIO_Init(User_Button_GPIO_Port, &GPIO_InitStruct);
 

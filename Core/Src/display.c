@@ -235,7 +235,7 @@ HAL_StatusTypeDef Display_Init(void)
 
 
     /* Four-bit palette pixels are unrelated to SPI's bits per transfer.
-     * Correct the repo's 4-bit SPI setting here, inside the new display code.
+     * Configure SPI for 8-bit transfers here.
      * At 170 MHz / 8, full-frame wire time is roughly 43 ms (~23 FPS max).
      */
     hspi1.Init.DataSize = SPI_DATASIZE_8BIT;

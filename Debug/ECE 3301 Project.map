@@ -699,135 +699,6 @@ Discarded input sections
  .debug_macro   0x00000000       0x10 ./Core/Src/main.o
  .debug_macro   0x00000000       0x22 ./Core/Src/main.o
  .debug_macro   0x00000000      0x19b ./Core/Src/main.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .group         0x00000000        0xc ./Core/Src/telemetry.o
- .text          0x00000000        0x0 ./Core/Src/telemetry.o
- .data          0x00000000        0x0 ./Core/Src/telemetry.o
- .bss           0x00000000        0x0 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0xae4 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x173 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x2e ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x28 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x22 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x8e ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x51 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x103 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x6a ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x1df ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x1c ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x22 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0xfb ./Core/Src/telemetry.o
- .debug_macro   0x00000000     0x1011 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x11f ./Core/Src/telemetry.o
- .debug_macro   0x00000000    0x1138f ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x6d ./Core/Src/telemetry.o
- .debug_macro   0x00000000     0x3558 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x190 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x5c ./Core/Src/telemetry.o
- .debug_macro   0x00000000     0x141d ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x535 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x1b6 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x288 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x41d ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x18b ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x43 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x23d ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x1f4 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x211 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x401 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x107 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x85 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x22c ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x61 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0xa5 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x122 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x3d1 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x2fe ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0xbda ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x47e ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x693 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0xa6 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x306 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x61 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x2a ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x43 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x34 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x370 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x16 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x4a ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x34 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x10 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x58 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x8e ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x1c ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x185 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x19b ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x3c ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x10 ./Core/Src/telemetry.o
- .debug_macro   0x00000000       0x16 ./Core/Src/telemetry.o
- .debug_macro   0x00000000      0x146 ./Core/Src/telemetry.o
  .group         0x00000000        0xc ./Core/Src/stm32g4xx_hal_msp.o
  .group         0x00000000        0xc ./Core/Src/stm32g4xx_hal_msp.o
  .group         0x00000000        0xc ./Core/Src/stm32g4xx_hal_msp.o
@@ -1194,7 +1065,6 @@ Discarded input sections
  .debug_macro   0x00000000      0x185 ./Core/Src/syscalls.o
  .debug_macro   0x00000000       0x3c ./Core/Src/syscalls.o
  .debug_macro   0x00000000       0x6a ./Core/Src/syscalls.o
- .debug_macro   0x00000000       0x1c ./Core/Src/syscalls.o
  .debug_macro   0x00000000       0x10 ./Core/Src/syscalls.o
  .debug_macro   0x00000000       0x16 ./Core/Src/syscalls.o
  .debug_macro   0x00000000      0x146 ./Core/Src/syscalls.o
@@ -1341,6 +1211,136 @@ Discarded input sections
  .debug_macro   0x00000000      0x693 ./Core/Src/system_stm32g4xx.o
  .debug_macro   0x00000000       0xa6 ./Core/Src/system_stm32g4xx.o
  .debug_macro   0x00000000      0x306 ./Core/Src/system_stm32g4xx.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .group         0x00000000        0xc ./Core/Src/telemetry.o
+ .text          0x00000000        0x0 ./Core/Src/telemetry.o
+ .data          0x00000000        0x0 ./Core/Src/telemetry.o
+ .bss           0x00000000        0x0 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0xae4 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x173 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x2e ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x28 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x22 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x8e ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x51 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x103 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x6a ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x1df ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x1c ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x22 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0xfb ./Core/Src/telemetry.o
+ .debug_macro   0x00000000     0x1011 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x11f ./Core/Src/telemetry.o
+ .debug_macro   0x00000000    0x1138f ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x6d ./Core/Src/telemetry.o
+ .debug_macro   0x00000000     0x3558 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x190 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x5c ./Core/Src/telemetry.o
+ .debug_macro   0x00000000     0x141d ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x535 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x1b6 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x288 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x41d ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x18b ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x43 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x23d ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x1f4 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x211 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x401 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x107 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x85 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x22c ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x61 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0xa5 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x122 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x3d1 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x2fe ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0xbda ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x47e ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x693 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0xa6 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x306 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x61 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x2a ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x43 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x34 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x370 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x16 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x4a ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x34 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x10 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x58 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x8e ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x1c ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x185 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x19b ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x1c ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x3c ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x10 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000       0x16 ./Core/Src/telemetry.o
+ .debug_macro   0x00000000      0x146 ./Core/Src/telemetry.o
  .text          0x00000000       0x14 ./Core/Startup/startup_stm32g431kbtx.o
  .data          0x00000000        0x0 ./Core/Startup/startup_stm32g431kbtx.o
  .bss           0x00000000        0x0 ./Core/Startup/startup_stm32g431kbtx.o
@@ -5318,12 +5318,12 @@ LOAD ./Core/Src/button.o
 LOAD ./Core/Src/calibration.o
 LOAD ./Core/Src/display.o
 LOAD ./Core/Src/main.o
-LOAD ./Core/Src/telemetry.o
 LOAD ./Core/Src/stm32g4xx_hal_msp.o
 LOAD ./Core/Src/stm32g4xx_it.o
 LOAD ./Core/Src/syscalls.o
 LOAD ./Core/Src/sysmem.o
 LOAD ./Core/Src/system_stm32g4xx.o
+LOAD ./Core/Src/telemetry.o
 LOAD ./Core/Startup/startup_stm32g431kbtx.o
 LOAD ./Drivers/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.o
 LOAD ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
@@ -5510,81 +5510,81 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .text.Error_Handler
                 0x08002574        0xc ./Core/Src/main.o
                 0x08002574                Error_Handler
- .text.Telemetry_Update
-                0x08002580      0x1d0 ./Core/Src/telemetry.o
-                0x08002580                Telemetry_Update
  .text.HAL_MspInit
-                0x08002750       0x48 ./Core/Src/stm32g4xx_hal_msp.o
-                0x08002750                HAL_MspInit
+                0x08002580       0x48 ./Core/Src/stm32g4xx_hal_msp.o
+                0x08002580                HAL_MspInit
  .text.HAL_CORDIC_MspInit
-                0x08002798       0x40 ./Core/Src/stm32g4xx_hal_msp.o
-                0x08002798                HAL_CORDIC_MspInit
+                0x080025c8       0x40 ./Core/Src/stm32g4xx_hal_msp.o
+                0x080025c8                HAL_CORDIC_MspInit
  .text.HAL_I2C_MspInit
-                0x080027d8       0xf0 ./Core/Src/stm32g4xx_hal_msp.o
-                0x080027d8                HAL_I2C_MspInit
+                0x08002608       0xf0 ./Core/Src/stm32g4xx_hal_msp.o
+                0x08002608                HAL_I2C_MspInit
  .text.HAL_SPI_MspInit
-                0x080028c8       0x84 ./Core/Src/stm32g4xx_hal_msp.o
-                0x080028c8                HAL_SPI_MspInit
+                0x080026f8       0x84 ./Core/Src/stm32g4xx_hal_msp.o
+                0x080026f8                HAL_SPI_MspInit
  .text.HAL_TIM_Base_MspInit
-                0x0800294c       0x80 ./Core/Src/stm32g4xx_hal_msp.o
-                0x0800294c                HAL_TIM_Base_MspInit
+                0x0800277c       0x80 ./Core/Src/stm32g4xx_hal_msp.o
+                0x0800277c                HAL_TIM_Base_MspInit
  .text.NMI_Handler
-                0x080029cc        0x8 ./Core/Src/stm32g4xx_it.o
-                0x080029cc                NMI_Handler
+                0x080027fc        0x8 ./Core/Src/stm32g4xx_it.o
+                0x080027fc                NMI_Handler
  .text.HardFault_Handler
-                0x080029d4        0x8 ./Core/Src/stm32g4xx_it.o
-                0x080029d4                HardFault_Handler
+                0x08002804        0x8 ./Core/Src/stm32g4xx_it.o
+                0x08002804                HardFault_Handler
  .text.MemManage_Handler
-                0x080029dc        0x8 ./Core/Src/stm32g4xx_it.o
-                0x080029dc                MemManage_Handler
+                0x0800280c        0x8 ./Core/Src/stm32g4xx_it.o
+                0x0800280c                MemManage_Handler
  .text.BusFault_Handler
-                0x080029e4        0x8 ./Core/Src/stm32g4xx_it.o
-                0x080029e4                BusFault_Handler
+                0x08002814        0x8 ./Core/Src/stm32g4xx_it.o
+                0x08002814                BusFault_Handler
  .text.UsageFault_Handler
-                0x080029ec        0x8 ./Core/Src/stm32g4xx_it.o
-                0x080029ec                UsageFault_Handler
+                0x0800281c        0x8 ./Core/Src/stm32g4xx_it.o
+                0x0800281c                UsageFault_Handler
  .text.SVC_Handler
-                0x080029f4        0xe ./Core/Src/stm32g4xx_it.o
-                0x080029f4                SVC_Handler
+                0x08002824        0xe ./Core/Src/stm32g4xx_it.o
+                0x08002824                SVC_Handler
  .text.DebugMon_Handler
-                0x08002a02        0xe ./Core/Src/stm32g4xx_it.o
-                0x08002a02                DebugMon_Handler
+                0x08002832        0xe ./Core/Src/stm32g4xx_it.o
+                0x08002832                DebugMon_Handler
  .text.PendSV_Handler
-                0x08002a10        0xe ./Core/Src/stm32g4xx_it.o
-                0x08002a10                PendSV_Handler
+                0x08002840        0xe ./Core/Src/stm32g4xx_it.o
+                0x08002840                PendSV_Handler
  .text.SysTick_Handler
-                0x08002a1e        0xc ./Core/Src/stm32g4xx_it.o
-                0x08002a1e                SysTick_Handler
+                0x0800284e        0xc ./Core/Src/stm32g4xx_it.o
+                0x0800284e                SysTick_Handler
  .text.EXTI9_5_IRQHandler
-                0x08002a2a        0xe ./Core/Src/stm32g4xx_it.o
-                0x08002a2a                EXTI9_5_IRQHandler
+                0x0800285a        0xe ./Core/Src/stm32g4xx_it.o
+                0x0800285a                EXTI9_5_IRQHandler
  .text.TIM2_IRQHandler
-                0x08002a38       0x14 ./Core/Src/stm32g4xx_it.o
-                0x08002a38                TIM2_IRQHandler
+                0x08002868       0x14 ./Core/Src/stm32g4xx_it.o
+                0x08002868                TIM2_IRQHandler
  .text.TIM3_IRQHandler
-                0x08002a4c       0x14 ./Core/Src/stm32g4xx_it.o
-                0x08002a4c                TIM3_IRQHandler
+                0x0800287c       0x14 ./Core/Src/stm32g4xx_it.o
+                0x0800287c                TIM3_IRQHandler
  .text.EXTI15_10_IRQHandler
-                0x08002a60       0x10 ./Core/Src/stm32g4xx_it.o
-                0x08002a60                EXTI15_10_IRQHandler
- .text._read    0x08002a70       0x3a ./Core/Src/syscalls.o
-                0x08002a70                _read
- .text._write   0x08002aaa       0x38 ./Core/Src/syscalls.o
-                0x08002aaa                _write
- .text._close   0x08002ae2       0x18 ./Core/Src/syscalls.o
-                0x08002ae2                _close
- .text._fstat   0x08002afa       0x20 ./Core/Src/syscalls.o
-                0x08002afa                _fstat
- .text._isatty  0x08002b1a       0x16 ./Core/Src/syscalls.o
-                0x08002b1a                _isatty
- .text._lseek   0x08002b30       0x1a ./Core/Src/syscalls.o
-                0x08002b30                _lseek
- *fill*         0x08002b4a        0x2 
- .text._sbrk    0x08002b4c       0x6c ./Core/Src/sysmem.o
-                0x08002b4c                _sbrk
+                0x08002890       0x10 ./Core/Src/stm32g4xx_it.o
+                0x08002890                EXTI15_10_IRQHandler
+ .text._read    0x080028a0       0x3a ./Core/Src/syscalls.o
+                0x080028a0                _read
+ .text._write   0x080028da       0x38 ./Core/Src/syscalls.o
+                0x080028da                _write
+ .text._close   0x08002912       0x18 ./Core/Src/syscalls.o
+                0x08002912                _close
+ .text._fstat   0x0800292a       0x20 ./Core/Src/syscalls.o
+                0x0800292a                _fstat
+ .text._isatty  0x0800294a       0x16 ./Core/Src/syscalls.o
+                0x0800294a                _isatty
+ .text._lseek   0x08002960       0x1a ./Core/Src/syscalls.o
+                0x08002960                _lseek
+ *fill*         0x0800297a        0x2 
+ .text._sbrk    0x0800297c       0x6c ./Core/Src/sysmem.o
+                0x0800297c                _sbrk
  .text.SystemInit
-                0x08002bb8       0x24 ./Core/Src/system_stm32g4xx.o
-                0x08002bb8                SystemInit
+                0x080029e8       0x24 ./Core/Src/system_stm32g4xx.o
+                0x080029e8                SystemInit
+ .text.Telemetry_Update
+                0x08002a0c      0x1d0 ./Core/Src/telemetry.o
+                0x08002a0c                Telemetry_Update
  .text.Reset_Handler
                 0x08002bdc       0x50 ./Core/Startup/startup_stm32g431kbtx.o
                 0x08002bdc                Reset_Handler
@@ -6286,10 +6286,10 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .bss.level_display_flipped
                 0x200074d8        0x1 ./Core/Src/main.o
  *fill*         0x200074d9        0x3 
- .bss.last_tick.0
-                0x200074dc        0x4 ./Core/Src/telemetry.o
  .bss.__sbrk_heap_end
-                0x200074e0        0x4 ./Core/Src/sysmem.o
+                0x200074dc        0x4 ./Core/Src/sysmem.o
+ .bss.last_tick.0
+                0x200074e0        0x4 ./Core/Src/telemetry.o
  .bss.hcom_uart
                 0x200074e4       0x94 ./Drivers/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.o
                 0x200074e4                hcom_uart
@@ -6358,17 +6358,17 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .ARM.attributes
                 0x00000126       0x34 ./Core/Src/main.o
  .ARM.attributes
-                0x0000015a       0x34 ./Core/Src/telemetry.o
+                0x0000015a       0x34 ./Core/Src/stm32g4xx_hal_msp.o
  .ARM.attributes
-                0x0000018e       0x34 ./Core/Src/stm32g4xx_hal_msp.o
+                0x0000018e       0x34 ./Core/Src/stm32g4xx_it.o
  .ARM.attributes
-                0x000001c2       0x34 ./Core/Src/stm32g4xx_it.o
+                0x000001c2       0x34 ./Core/Src/syscalls.o
  .ARM.attributes
-                0x000001f6       0x34 ./Core/Src/syscalls.o
+                0x000001f6       0x34 ./Core/Src/sysmem.o
  .ARM.attributes
-                0x0000022a       0x34 ./Core/Src/sysmem.o
+                0x0000022a       0x34 ./Core/Src/system_stm32g4xx.o
  .ARM.attributes
-                0x0000025e       0x34 ./Core/Src/system_stm32g4xx.o
+                0x0000025e       0x34 ./Core/Src/telemetry.o
  .ARM.attributes
                 0x00000292       0x21 ./Core/Startup/startup_stm32g431kbtx.o
  .ARM.attributes
@@ -6507,12 +6507,12 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_info    0x00000e37      0xa66 ./Core/Src/calibration.o
  .debug_info    0x0000189d     0x1114 ./Core/Src/display.o
  .debug_info    0x000029b1     0x2072 ./Core/Src/main.o
- .debug_info    0x00004a23      0x8d0 ./Core/Src/telemetry.o
- .debug_info    0x000052f3     0x183d ./Core/Src/stm32g4xx_hal_msp.o
- .debug_info    0x00006b30      0x8e2 ./Core/Src/stm32g4xx_it.o
- .debug_info    0x00007412      0x6a3 ./Core/Src/syscalls.o
- .debug_info    0x00007ab5      0x168 ./Core/Src/sysmem.o
- .debug_info    0x00007c1d      0x58e ./Core/Src/system_stm32g4xx.o
+ .debug_info    0x00004a23     0x183d ./Core/Src/stm32g4xx_hal_msp.o
+ .debug_info    0x00006260      0x8e2 ./Core/Src/stm32g4xx_it.o
+ .debug_info    0x00006b42      0x6a3 ./Core/Src/syscalls.o
+ .debug_info    0x000071e5      0x168 ./Core/Src/sysmem.o
+ .debug_info    0x0000734d      0x58e ./Core/Src/system_stm32g4xx.o
+ .debug_info    0x000078db      0x8d0 ./Core/Src/telemetry.o
  .debug_info    0x000081ab       0x30 ./Core/Startup/startup_stm32g431kbtx.o
  .debug_info    0x000081db     0x16a8 ./Drivers/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.o
  .debug_info    0x00009883      0xadb ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
@@ -6537,12 +6537,12 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_abbrev  0x000003c0      0x23d ./Core/Src/calibration.o
  .debug_abbrev  0x000005fd      0x331 ./Core/Src/display.o
  .debug_abbrev  0x0000092e      0x3d5 ./Core/Src/main.o
- .debug_abbrev  0x00000d03      0x1be ./Core/Src/telemetry.o
- .debug_abbrev  0x00000ec1      0x29c ./Core/Src/stm32g4xx_hal_msp.o
- .debug_abbrev  0x0000115d      0x1c4 ./Core/Src/stm32g4xx_it.o
- .debug_abbrev  0x00001321      0x1b6 ./Core/Src/syscalls.o
- .debug_abbrev  0x000014d7       0xbc ./Core/Src/sysmem.o
- .debug_abbrev  0x00001593      0x11a ./Core/Src/system_stm32g4xx.o
+ .debug_abbrev  0x00000d03      0x29c ./Core/Src/stm32g4xx_hal_msp.o
+ .debug_abbrev  0x00000f9f      0x1c4 ./Core/Src/stm32g4xx_it.o
+ .debug_abbrev  0x00001163      0x1b6 ./Core/Src/syscalls.o
+ .debug_abbrev  0x00001319       0xbc ./Core/Src/sysmem.o
+ .debug_abbrev  0x000013d5      0x11a ./Core/Src/system_stm32g4xx.o
+ .debug_abbrev  0x000014ef      0x1be ./Core/Src/telemetry.o
  .debug_abbrev  0x000016ad       0x24 ./Core/Startup/startup_stm32g431kbtx.o
  .debug_abbrev  0x000016d1      0x2fb ./Drivers/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.o
  .debug_abbrev  0x000019cc      0x271 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
@@ -6573,17 +6573,17 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_aranges
                 0x00000158       0xa0 ./Core/Src/main.o
  .debug_aranges
-                0x000001f8       0x20 ./Core/Src/telemetry.o
+                0x000001f8       0x60 ./Core/Src/stm32g4xx_hal_msp.o
  .debug_aranges
-                0x00000218       0x60 ./Core/Src/stm32g4xx_hal_msp.o
+                0x00000258       0x80 ./Core/Src/stm32g4xx_it.o
  .debug_aranges
-                0x00000278       0x80 ./Core/Src/stm32g4xx_it.o
+                0x000002d8       0xa8 ./Core/Src/syscalls.o
  .debug_aranges
-                0x000002f8       0xa8 ./Core/Src/syscalls.o
+                0x00000380       0x20 ./Core/Src/sysmem.o
  .debug_aranges
-                0x000003a0       0x20 ./Core/Src/sysmem.o
+                0x000003a0       0x28 ./Core/Src/system_stm32g4xx.o
  .debug_aranges
-                0x000003c0       0x28 ./Core/Src/system_stm32g4xx.o
+                0x000003c8       0x20 ./Core/Src/telemetry.o
  .debug_aranges
                 0x000003e8       0x28 ./Core/Startup/startup_stm32g431kbtx.o
  .debug_aranges
@@ -6632,17 +6632,17 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_rnglists
                 0x0000010a       0x7a ./Core/Src/main.o
  .debug_rnglists
-                0x00000184       0x14 ./Core/Src/telemetry.o
+                0x00000184       0x46 ./Core/Src/stm32g4xx_hal_msp.o
  .debug_rnglists
-                0x00000198       0x46 ./Core/Src/stm32g4xx_hal_msp.o
+                0x000001ca       0x5b ./Core/Src/stm32g4xx_it.o
  .debug_rnglists
-                0x000001de       0x5b ./Core/Src/stm32g4xx_it.o
+                0x00000225       0x79 ./Core/Src/syscalls.o
  .debug_rnglists
-                0x00000239       0x79 ./Core/Src/syscalls.o
+                0x0000029e       0x13 ./Core/Src/sysmem.o
  .debug_rnglists
-                0x000002b2       0x13 ./Core/Src/sysmem.o
+                0x000002b1       0x1a ./Core/Src/system_stm32g4xx.o
  .debug_rnglists
-                0x000002c5       0x1a ./Core/Src/system_stm32g4xx.o
+                0x000002cb       0x14 ./Core/Src/telemetry.o
  .debug_rnglists
                 0x000002df       0x19 ./Core/Startup/startup_stm32g431kbtx.o
  .debug_rnglists
@@ -6758,41 +6758,41 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_macro   0x0001db86      0x19b ./Core/Src/display.o
  .debug_macro   0x0001dd21      0x386 ./Core/Src/main.o
  .debug_macro   0x0001e0a7       0x16 ./Core/Src/main.o
- .debug_macro   0x0001e0bd      0x30f ./Core/Src/telemetry.o
- .debug_macro   0x0001e3cc       0x1c ./Core/Src/telemetry.o
- .debug_macro   0x0001e3e8       0x1c ./Core/Src/telemetry.o
- .debug_macro   0x0001e404      0x318 ./Core/Src/stm32g4xx_hal_msp.o
- .debug_macro   0x0001e71c      0x322 ./Core/Src/stm32g4xx_it.o
- .debug_macro   0x0001ea3e      0x274 ./Core/Src/syscalls.o
- .debug_macro   0x0001ecb2       0x5b ./Core/Src/syscalls.o
- .debug_macro   0x0001ed0d       0x94 ./Core/Src/syscalls.o
- .debug_macro   0x0001eda1       0x57 ./Core/Src/syscalls.o
- .debug_macro   0x0001edf8       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x0001ee08       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x0001ee18       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x0001ee28       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x0001ee38       0x1c ./Core/Src/syscalls.o
- .debug_macro   0x0001ee54       0x52 ./Core/Src/syscalls.o
- .debug_macro   0x0001eea6       0x22 ./Core/Src/syscalls.o
- .debug_macro   0x0001eec8       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x0001eed8       0x52 ./Core/Src/syscalls.o
- .debug_macro   0x0001ef2a       0xcf ./Core/Src/syscalls.o
- .debug_macro   0x0001eff9       0x1c ./Core/Src/syscalls.o
- .debug_macro   0x0001f015       0x3d ./Core/Src/syscalls.o
- .debug_macro   0x0001f052       0x35 ./Core/Src/syscalls.o
- .debug_macro   0x0001f087      0x12c ./Core/Src/syscalls.o
- .debug_macro   0x0001f1b3       0x16 ./Core/Src/syscalls.o
- .debug_macro   0x0001f1c9       0x16 ./Core/Src/syscalls.o
- .debug_macro   0x0001f1df       0x29 ./Core/Src/syscalls.o
- .debug_macro   0x0001f208       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x0001f218      0x242 ./Core/Src/syscalls.o
- .debug_macro   0x0001f45a       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x0001f46a      0x18a ./Core/Src/syscalls.o
- .debug_macro   0x0001f5f4       0x16 ./Core/Src/syscalls.o
- .debug_macro   0x0001f60a       0xce ./Core/Src/syscalls.o
- .debug_macro   0x0001f6d8      0x112 ./Core/Src/sysmem.o
- .debug_macro   0x0001f7ea      0x23c ./Core/Src/sysmem.o
- .debug_macro   0x0001fa26      0x210 ./Core/Src/system_stm32g4xx.o
+ .debug_macro   0x0001e0bd      0x318 ./Core/Src/stm32g4xx_hal_msp.o
+ .debug_macro   0x0001e3d5      0x322 ./Core/Src/stm32g4xx_it.o
+ .debug_macro   0x0001e6f7      0x274 ./Core/Src/syscalls.o
+ .debug_macro   0x0001e96b       0x5b ./Core/Src/syscalls.o
+ .debug_macro   0x0001e9c6       0x94 ./Core/Src/syscalls.o
+ .debug_macro   0x0001ea5a       0x57 ./Core/Src/syscalls.o
+ .debug_macro   0x0001eab1       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x0001eac1       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x0001ead1       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x0001eae1       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x0001eaf1       0x1c ./Core/Src/syscalls.o
+ .debug_macro   0x0001eb0d       0x52 ./Core/Src/syscalls.o
+ .debug_macro   0x0001eb5f       0x22 ./Core/Src/syscalls.o
+ .debug_macro   0x0001eb81       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x0001eb91       0x52 ./Core/Src/syscalls.o
+ .debug_macro   0x0001ebe3       0xcf ./Core/Src/syscalls.o
+ .debug_macro   0x0001ecb2       0x1c ./Core/Src/syscalls.o
+ .debug_macro   0x0001ecce       0x3d ./Core/Src/syscalls.o
+ .debug_macro   0x0001ed0b       0x35 ./Core/Src/syscalls.o
+ .debug_macro   0x0001ed40      0x12c ./Core/Src/syscalls.o
+ .debug_macro   0x0001ee6c       0x16 ./Core/Src/syscalls.o
+ .debug_macro   0x0001ee82       0x16 ./Core/Src/syscalls.o
+ .debug_macro   0x0001ee98       0x29 ./Core/Src/syscalls.o
+ .debug_macro   0x0001eec1       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x0001eed1      0x242 ./Core/Src/syscalls.o
+ .debug_macro   0x0001f113       0x1c ./Core/Src/syscalls.o
+ .debug_macro   0x0001f12f       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x0001f13f      0x18a ./Core/Src/syscalls.o
+ .debug_macro   0x0001f2c9       0x16 ./Core/Src/syscalls.o
+ .debug_macro   0x0001f2df       0xce ./Core/Src/syscalls.o
+ .debug_macro   0x0001f3ad      0x112 ./Core/Src/sysmem.o
+ .debug_macro   0x0001f4bf      0x23c ./Core/Src/sysmem.o
+ .debug_macro   0x0001f6fb      0x210 ./Core/Src/system_stm32g4xx.o
+ .debug_macro   0x0001f90b      0x30f ./Core/Src/telemetry.o
+ .debug_macro   0x0001fc1a       0x1c ./Core/Src/telemetry.o
  .debug_macro   0x0001fc36      0x23d ./Drivers/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.o
  .debug_macro   0x0001fe73       0x1c ./Drivers/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.o
  .debug_macro   0x0001fe8f      0x25e ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
@@ -6817,12 +6817,12 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_line    0x000015b1      0xaf1 ./Core/Src/calibration.o
  .debug_line    0x000020a2     0x1212 ./Core/Src/display.o
  .debug_line    0x000032b4      0xe96 ./Core/Src/main.o
- .debug_line    0x0000414a      0xa22 ./Core/Src/telemetry.o
- .debug_line    0x00004b6c      0xb0e ./Core/Src/stm32g4xx_hal_msp.o
- .debug_line    0x0000567a      0xac2 ./Core/Src/stm32g4xx_it.o
- .debug_line    0x0000613c      0x8ac ./Core/Src/syscalls.o
- .debug_line    0x000069e8      0x588 ./Core/Src/sysmem.o
- .debug_line    0x00006f70      0x862 ./Core/Src/system_stm32g4xx.o
+ .debug_line    0x0000414a      0xb0e ./Core/Src/stm32g4xx_hal_msp.o
+ .debug_line    0x00004c58      0xac2 ./Core/Src/stm32g4xx_it.o
+ .debug_line    0x0000571a      0x8ac ./Core/Src/syscalls.o
+ .debug_line    0x00005fc6      0x588 ./Core/Src/sysmem.o
+ .debug_line    0x0000654e      0x862 ./Core/Src/system_stm32g4xx.o
+ .debug_line    0x00006db0      0xa22 ./Core/Src/telemetry.o
  .debug_line    0x000077d2       0x7b ./Core/Startup/startup_stm32g431kbtx.o
  .debug_line    0x0000784d      0xb8a ./Drivers/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.o
  .debug_line    0x000083d7      0xc2e ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
@@ -6848,12 +6848,12 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_str     0x000d12a8    0xc6aab ./Core/Src/calibration.o
  .debug_str     0x000d12a8    0xc7cc5 ./Core/Src/display.o
  .debug_str     0x000d12a8    0xc901e ./Core/Src/main.o
- .debug_str     0x000d12a8    0xc70cd ./Core/Src/telemetry.o
  .debug_str     0x000d12a8    0xc8010 ./Core/Src/stm32g4xx_hal_msp.o
  .debug_str     0x000d12a8    0xc7294 ./Core/Src/stm32g4xx_it.o
  .debug_str     0x000d12a8     0x9a00 ./Core/Src/syscalls.o
  .debug_str     0x000d12a8     0x779e ./Core/Src/sysmem.o
  .debug_str     0x000d12a8    0xc2c32 ./Core/Src/system_stm32g4xx.o
+ .debug_str     0x000d12a8    0xc70cd ./Core/Src/telemetry.o
  .debug_str     0x000d12a8       0x80 ./Core/Startup/startup_stm32g431kbtx.o
  .debug_str     0x000d12a8    0xc4341 ./Drivers/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.o
  .debug_str     0x000d12a8    0xc3771 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
@@ -6879,12 +6879,12 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .comment       0x00000043       0x44 ./Core/Src/calibration.o
  .comment       0x00000043       0x44 ./Core/Src/display.o
  .comment       0x00000043       0x44 ./Core/Src/main.o
- .comment       0x00000043       0x44 ./Core/Src/telemetry.o
  .comment       0x00000043       0x44 ./Core/Src/stm32g4xx_hal_msp.o
  .comment       0x00000043       0x44 ./Core/Src/stm32g4xx_it.o
  .comment       0x00000043       0x44 ./Core/Src/syscalls.o
  .comment       0x00000043       0x44 ./Core/Src/sysmem.o
  .comment       0x00000043       0x44 ./Core/Src/system_stm32g4xx.o
+ .comment       0x00000043       0x44 ./Core/Src/telemetry.o
  .comment       0x00000043       0x44 ./Drivers/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.o
  .comment       0x00000043       0x44 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
  .comment       0x00000043       0x44 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cordic.o
@@ -6908,12 +6908,12 @@ LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.ext
  .debug_frame   0x000001cc       0xa8 ./Core/Src/calibration.o
  .debug_frame   0x00000274      0x248 ./Core/Src/display.o
  .debug_frame   0x000004bc      0x234 ./Core/Src/main.o
- .debug_frame   0x000006f0       0x3c ./Core/Src/telemetry.o
- .debug_frame   0x0000072c      0x15c ./Core/Src/stm32g4xx_hal_msp.o
- .debug_frame   0x00000888      0x174 ./Core/Src/stm32g4xx_it.o
- .debug_frame   0x000009fc      0x2ac ./Core/Src/syscalls.o
- .debug_frame   0x00000ca8       0x34 ./Core/Src/sysmem.o
- .debug_frame   0x00000cdc       0x58 ./Core/Src/system_stm32g4xx.o
+ .debug_frame   0x000006f0      0x15c ./Core/Src/stm32g4xx_hal_msp.o
+ .debug_frame   0x0000084c      0x174 ./Core/Src/stm32g4xx_it.o
+ .debug_frame   0x000009c0      0x2ac ./Core/Src/syscalls.o
+ .debug_frame   0x00000c6c       0x34 ./Core/Src/sysmem.o
+ .debug_frame   0x00000ca0       0x58 ./Core/Src/system_stm32g4xx.o
+ .debug_frame   0x00000cf8       0x3c ./Core/Src/telemetry.o
  .debug_frame   0x00000d34      0x31c ./Drivers/BSP/STM32G4xx_Nucleo/stm32g4xx_nucleo.o
  .debug_frame   0x00001050      0x500 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
  .debug_frame   0x00001550      0x2e4 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cordic.o

@@ -7,6 +7,7 @@
 #define CALIBRATION_RECORD_SIZE 32U
 #define CALIBRATION_PROFILE_OFFSET 4U
 #define CALIBRATION_CHECKSUM_OFFSET 28U
+extern IWDG_HandleTypeDef hiwdg;
 extern const uint8_t __calibration_flash_start[FLASH_PAGE_SIZE];
 #define CALIBRATION_FLASH_ADDRESS ((uint32_t)(uintptr_t)__calibration_flash_start)
 
@@ -75,6 +76,8 @@ HAL_StatusTypeDef Calibration_Run(I2C_HandleTypeDef *bus)
     while (status != 0xFFU) {
         if (BNO055_GetCalibrationStatus(bus, &status) != HAL_OK)
             return HAL_ERROR;
+        /* Calibration may take minutes; refresh only after a successful read. */
+        HAL_IWDG_Refresh(&hiwdg);
         if ((HAL_GetTick() - report) >= 1000U) {
             report = HAL_GetTick();
             printf("Calibration status: 0x%02X\r\n", status);
